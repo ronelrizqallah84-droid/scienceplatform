@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم المدرس | أ/ ريجي رجائي - إدارة الدروس والـ PDF</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: '#0A25B8',
+            'royal-dark': '#06177A',
+            energy: '#FFD600',
+            'energy-hover': '#FFC400',
+            mint: '#5CE6B4',
+            electric: '#7A3BFF',
+            coral: '#FF6B1A',
+            obsidian: '#0B1021',
+            'obsidian-card': '#131A33',
+          },
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #0B1021;
+      color: #ffffff;
+    }
+    .ltr-input {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="admin-toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- ==================== TEACHER LOGIN GATE ==================== -->
+  <div id="teacher-login-gate" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-royal-dark via-royal to-obsidian">
+    <div class="max-w-md w-full bg-obsidian-card border-2 border-energy/40 rounded-[2rem] p-8 shadow-2xl space-y-6 text-center">
+      <div class="w-16 h-16 rounded-2xl bg-energy text-royal-dark flex items-center justify-center text-3xl font-black mx-auto shadow-lg">
+        <i class="fa-solid fa-chalkboard-user"></i>
+      </div>
+
+      <div>
+        <span class="px-3 py-1 rounded-full bg-mint/20 text-mint text-xs font-extrabold">بوابة إدارة المحتوى</span>
+        <h1 class="text-2xl font-black text-white mt-2">لوحة تحكم أ/ ريجي رجائي</h1>
+        <p class="text-xs text-white/70 mt-1">أدخل كلمة مرور المدرس لرفع الفيديوهات وملخصات الـ PDF والاختبارات</p>
+      </div>
+
+      <div class="space-y-3 text-right">
+        <label class="block text-xs font-extrabold text-white/80">كلمة مرور الإدارة</label>
+        <input
+          id="admin-pass-input"
+          type="password"
+          value="REGI2026"
+          onkeydown="if(event.key==='Enter') verifyTeacherLogin()"
+          placeholder="أدخل كلمة المرور..."
+          class="ltr-input w-full rounded-2xl bg-obsidian border border-white/15 focus:border-energy px-4 py-3.5 text-sm font-bold text-white outline-none"
+        />
+        <p class="text-[11px] text-white/50">كلمة المرور الافتراضية للتجربة: <span class="font-mono text-energy font-bold">REGI2026</span></p>
+      </div>
+
+      <button
+        onclick="verifyTeacherLogin()"
+        class="w-full py-4 rounded-2xl bg-energy hover:bg-energy-hover text-royal-dark font-black text-base shadow-lg cursor-pointer transition-all"
+      >
+        <i class="fa-solid fa-unlock-keyhole ml-1"></i> دخول لوحة التحكم
+      </button>
+
+      <div class="pt-2 border-t border-white/10">
+        <a href="index.html" class="text-xs font-bold text-mint hover:underline">
+          <i class="fa-solid fa-arrow-right ml-1"></i> العودة إلى منصة الطلاب الرئيسية
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN TEACHER DASHBOARD ==================== -->
+  <div id="teacher-dashboard-app" class="hidden flex-1 flex flex-col">
+
+    <!-- Top Admin Header -->
+    <header class="bg-royal border-b border-white/15 sticky top-0 z-40 shadow-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-energy text-royal-dark flex items-center justify-center text-xl font-black shadow">
+            <i class="fa-solid fa-flask-vial"></i>
+          </div>
+          <div>
+            <span class="font-black text-lg text-white block leading-none">لوحة تحكم أ/ ريجي رجائي</span>
+            <span class="text-xs text-mint font-bold">رفع وإدارة الدروس وملخصات الـ PDF</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <a
+            href="index.html"
+            target="_blank"
+            class="px-4 py-2.5 rounded-xl bg-mint hover:brightness-105 text-royal-dark font-black text-xs sm:text-sm flex items-center gap-2 shadow"
+          >
+            <i class="fa-solid fa-eye"></i>
+            <span>معاينة منصة الطلاب</span>
+          </a>
+
+          <button
+            onclick="logoutTeacher()"
+            class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-coral text-white font-bold text-xs cursor-pointer transition-colors"
+            title="تسجيل الخروج"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Stats & Tabs -->
+    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8 flex-1">
+      
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-obsidian-card border border-white/10 rounded-2xl p-5">
+          <span class="text-xs font-bold text-white/60 block">إجمالي الدروس المرفوعة</span>
+          <span id="stat-total-lessons" class="text-3xl font-black text-energy mt-1 block">0</span>
+        </div>
+        <div class="bg-obsidian-card border border-white/10 rounded-2xl p-5">
+          <span class="text-xs font-bold text-white/60 block">دروس الصف السابع (Grade 7)</span>
+          <span id="stat-g7-lessons" class="text-3xl font-black text-mint mt-1 block">0</span>
+        </div>
+        <div class="bg-obsidian-card border border-white/10 rounded-2xl p-5">
+          <span class="text-xs font-bold text-white/60 block">دروس الصف الثامن (Grade 8)</span>
+          <span id="stat-g8-lessons" class="text-3xl font-black text-electric mt-1 block">0</span>
+        </div>
+        <div class="bg-obsidian-card border border-white/10 rounded-2xl p-5">
+          <span class="text-xs font-bold text-white/60 block">أكواد التفعيل النشطة</span>
+          <span id="stat-active-codes" class="text-3xl font-black text-coral mt-1 block">0</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex flex-wrap gap-2.5 border-b border-white/10 pb-4">
+        <button
+          id="admin-tab-add"
+          onclick="switchAdminTab('add')"
+          class="px-5 py-3 rounded-xl font-black text-sm bg-energy text-royal-dark flex items-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>رفع درس جديد + PDF + 5 أسئلة</span>
+        </button>
+
+        <button
+          id="admin-tab-manage"
+          onclick="switchAdminTab('manage')"
+          class="px-5 py-3 rounded-xl font-black text-sm bg-obsidian-card text-white/80 hover:text-white border border-white/10 flex items-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-folder-open text-mint"></i>
+          <span>إدارة الدروس المرفوعة</span>
+        </button>
+
+        <button
+          id="admin-tab-codes"
+          onclick="switchAdminTab('codes')"
+          class="px-5 py-3 rounded-xl font-black text-sm bg-obsidian-card text-white/80 hover:text-white border border-white/10 flex items-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-ticket text-energy"></i>
+          <span>توليد أكواد التفعيل للطلاب</span>
+        </button>
+
+        <button
+          id="admin-tab-sync"
+          onclick="switchAdminTab('sync')"
+          class="px-5 py-3 rounded-xl font-black text-sm bg-obsidian-card text-white/80 hover:text-white border border-white/10 flex items-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-arrows-rotate text-coral"></i>
+          <span>نقل / مزامنة البيانات (JSON)</span>
+        </button>
+
+        <button
+          id="admin-tab-cloud"
+          onclick="switchAdminTab('cloud')"
+          class="px-5 py-3 rounded-xl font-black text-sm bg-obsidian-card text-white/80 hover:text-white border border-white/10 flex items-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-cloud text-mint"></i>
+          <span>ربط Cloudinary المجاني + صورة المدرس</span>
+        </button>
+      </div>
+
+      <!-- ==================== TAB 1: UPLOAD NEW LESSON ==================== -->
+      <section id="admin-view-add" class="bg-obsidian-card border border-white/10 rounded-[2rem] p-6 sm:p-8 space-y-6">
+        <div class="border-b border-white/10 pb-4">
+          <h2 class="text-xl font-black text-energy">رفع درس جديد من جهازك للمنهج</h2>
+          <p class="text-xs text-white/70 mt-1">اختر ملفات الفيديو (MP4/WebM) وملف الـ PDF وأضف 5 أسئلة اختيار من متعدد ليظهر الدرس فوراً للطلاب.</p>
+        </div>
+
+        <form id="lesson-upload-form" onsubmit="handleSaveNewLesson(event)" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold text-white/80 mb-1.5">الصف الدراسي (Grade)</label>
+              <select
+                id="form-grade"
+                onchange="populateUnitDropdown()"
+                class="w-full rounded-xl bg-obsidian border border-white/15 focus:border-energy px-4 py-3 text-sm font-bold text-white outline-none"
+              >
+                <option value="7">الصف السابع (Grade 7)</option>
+                <option value="8" selected>الصف الثامن (Grade 8)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-white/80 mb-1.5">الوحدة الدراسية (Unit)</label>
+              <select
+                id="form-unit"
+                class="w-full rounded-xl bg-obsidian border border-white/15 focus:border-energy px-4 py-3 text-sm font-bold text-white outline-none"
+              ></select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-white/80 mb-1.5">حالة الدرس</label>
+              <select
+                id="form-access"
+                class="w-full rounded-xl bg-obsidian border border-white/15 focus:border-energy px-4 py-3 text-sm font-bold text-white outline-none"
+              >
+                <option value="paid">مدفوع (يتطلب EasyKash أو كود تفعيل)</option>
+                <option value="free">مجاني (معاينة مفتوحة لكل الطلاب)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="md:col-span-2">
+              <label class="block text-xs font-extrabold text-white/80 mb-1.5">عنوان الدرس (يظهر للطلاب)</label>
+              <input
+                id="form-title"
+                type="text"
+                required
+                placeholder="مثال: Lesson 4: Chemical Properties of Metals & Non-Metals"
+                class="ltr-input w-full rounded-xl bg-obsidian border border-white/15 focus:border-energy px-4 py-3 text-sm font-bold text-white outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-white/80 mb-1.5">مدة الفيديو</label>
+              <input
+                id="form-duration"
+                type="text"
+                value="22:30"
+                required
+                placeholder="22:30"
+                class="ltr-input w-full rounded-xl bg-obsidian border border-white/15 focus:border-energy px-4 py-3 text-sm font-bold text-white outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Video Upload from Device (1080p / 720p / 480p / 360p) -->
+          <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-black text-mint">
+                <i class="fa-solid fa-cloud-arrow-up ml-1"></i> رفع ملفات الفيديو مباشرة من جهازك (MP4 / WebM)
+              </h3>
+              <span class="text-[11px] text-white/60">ارفع ملف فيديو واحد على الأقل (مثل 720p) أو ارفع كل الجودات</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="bg-obsidian-card border border-white/15 rounded-xl p-3.5 space-y-2">
+                <label class="block text-xs font-black text-energy">
+                  <i class="fa-solid fa-film ml-1"></i> ملف فيديو جودة 1080p Full HD
+                </label>
+                <input
+                  id="form-file-1080"
+                  type="file"
+                  accept="video/mp4,video/webm,video/*"
+                  onchange="handleVideoFileSelect(this, '1080p')"
+                  class="block w-full text-xs text-white/80 file:ml-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-energy file:text-royal-dark hover:file:bg-energy-hover cursor-pointer"
+                />
+                <p id="file-status-1080p" class="text-[11px] text-white/50">لم يتم اختيار ملف</p>
+              </div>
+
+              <div class="bg-obsidian-card border border-white/15 rounded-xl p-3.5 space-y-2">
+                <label class="block text-xs font-black text-mint">
+                  <i class="fa-solid fa-film ml-1"></i> ملف فيديو جودة 720p HD (الموصى به)
+                </label>
+                <input
+                  id="form-file-720"
+                  type="file"
+                  accept="video/mp4,video/webm,video/*"
+                  onchange="handleVideoFileSelect(this, '720p')"
+                  class="block w-full text-xs text-white/80 file:ml-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-mint file:text-royal-dark hover:file:brightness-105 cursor-pointer"
+                />
+                <p id="file-status-720p" class="text-[11px] text-white/50">لم يتم اختيار ملف</p>
+              </div>
+
+              <div class="bg-obsidian-card border border-white/15 rounded-xl p-3.5 space-y-2">
+                <label class="block text-xs font-black text-white">
+                  <i class="fa-solid fa-film ml-1 text-electric"></i> ملف فيديو جودة 480p SD
+                </label>
+                <input
+                  id="form-file-480"
+                  type="file"
+                  accept="video/mp4,video/webm,video/*"
+                  onchange="handleVideoFileSelect(this, '480p')"
+                  class="block w-full text-xs text-white/80 file:ml-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-electric file:text-white hover:file:brightness-110 cursor-pointer"
+                />
+                <p id="file-status-480p" class="text-[11px] text-white/50">لم يتم اختيار ملف</p>
+              </div>
+
+              <div class="bg-obsidian-card border border-white/15 rounded-xl p-3.5 space-y-2">
+                <label class="block text-xs font-black text-white">
+                  <i class="fa-solid fa-film ml-1 text-coral"></i> ملف فيديو جودة 360p Low
+                </label>
+                <input
+                  id="form-file-360"
+                  type="file"
+                  accept="video/mp4,video/webm,video/*"
+                  onchange="handleVideoFileSelect(this, '360p')"
+                  class="block w-full text-xs text-white/80 file:ml-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-coral file:text-white hover:file:brightness-110 cursor-pointer"
+                />
+                <p id="file-status-360p" class="text-[11px] text-white/50">لم يتم اختيار ملف</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PDF File Upload + Written Notes -->
+          <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-5 space-y-4">
+            <h3 class="text-sm font-black text-coral">
+              <i class="fa-regular fa-file-pdf ml-1"></i> ملخص الدرس (رفع ملف PDF أو كتابة ملاحظات المراجعة)
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-obsidian-card border border-white/15 rounded-xl p-4 space-y-2">
+                <label class="block text-xs font-black text-white">رفع ملف PDF من جهازك (اختياري)</label>
+                <input
+                  id="form-pdf-file"
+                  type="file"
+                  accept="application/pdf"
+                  onchange="handlePdfFileSelect(this)"
+                  class="block w-full text-xs text-white/80 file:ml-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-coral file:text-white cursor-pointer"
+                />
+                <p id="file-status-pdf" class="text-[11px] text-white/50">لم يتم اختيار ملف PDF</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-black text-white mb-1.5">نصيحة المدرس للطالب أسفل الفيديو</label>
+                <input
+                  id="form-tip"
+                  type="text"
+                  placeholder="مثال: ركز على المقارنة بين الفلزات واللافلزات قبل حل الاختبار"
+                  class="w-full rounded-xl bg-obsidian border border-white/15 focus:border-energy px-4 py-3 text-xs font-bold text-white outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-black text-white/80 mb-1.5">ملخص الدرس النصي (كل سطر يظهر كنقطة في صفحة الملخص القابلة للطباعة)</label>
+              <textarea
+                id="form-summary-points"
+                rows="3"
+                placeholder="اكتب أهم التعريفات وأسئلة علل هنا (سطر لكل نقطة)..."
+                class="w-full rounded-xl bg-obsidian border border-white/15 focus:border-energy px-4 py-3 text-xs sm:text-sm font-bold text-white outline-none"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- 5 MCQ Questions Section -->
+          <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black text-energy">
+                <i class="fa-solid fa-list-check ml-1"></i> أسئلة الاختبار التفاعلي (5 أسئلة اختيار من متعدد)
+              </h3>
+              <span class="text-[11px] text-mint font-bold">تُصحح تلقائياً للطلاب</span>
+            </div>
+            <div id="five-quiz-inputs" class="space-y-4"></div>
+          </div>
+
+          <button
+            type="submit"
+            id="save-lesson-submit-btn"
+            class="w-full py-4 rounded-2xl bg-energy hover:bg-energy-hover text-royal-dark font-black text-base shadow-xl cursor-pointer transition-all flex items-center justify-center gap-2"
+          >
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>نشر الدرس ومزامنته مع منصة الطلاب</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- ==================== TAB 2: MANAGE UPLOADED LESSONS ==================== -->
+      <section id="admin-view-manage" class="hidden bg-obsidian-card border border-white/10 rounded-[2rem] p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <h2 class="text-xl font-black text-mint">الدروس المرفوعة حالياً</h2>
+            <p class="text-xs text-white/70">أي درس تحذفه أو تضيفه هنا ينعكس تلقائياً في منصة الطلاب</p>
+          </div>
+        </div>
+        <div id="manage-lessons-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== TAB 3: ACTIVATION CODES GENERATOR ==================== -->
+      <section id="admin-view-codes" class="hidden bg-obsidian-card border border-white/10 rounded-[2rem] p-6 sm:p-8 space-y-6">
+        <div class="border-b border-white/10 pb-4">
+          <h2 class="text-xl font-black text-energy">توليد أكواد التفعيل للطلاب</h2>
+          <p class="text-xs text-white/70 mt-1">أنشئ كود تفعيل جديد لصف دراسي محدد وسيعمل فوراً عند إدخاله في منصة الطلاب</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+          <div>
+            <label class="block text-xs font-extrabold text-white/80 mb-1.5">الباقة التي يفتحها الكود</label>
+            <select id="code-gen-plan" class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm font-bold text-white outline-none">
+              <option value="7">الصف السابع فقط (Grade 7)</option>
+              <option value="8">الصف الثامن فقط (Grade 8)</option>
+              <option value="all">الباقة الشاملة VIP (Grade 7 + 8)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-white/80 mb-1.5">اسم الطالب / ملاحظة (اختياري)</label>
+            <input id="code-gen-note" type="text" placeholder="مثال: كارت سنتر الدقي" class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm font-bold text-white outline-none" />
+          </div>
+
+          <button
+            onclick="generateNewStudentCode()"
+            class="py-3.5 px-6 rounded-xl bg-mint hover:brightness-105 text-royal-dark font-black text-sm cursor-pointer shadow"
+          >
+            <i class="fa-solid fa-plus ml-1"></i> توليد كود جديد
+          </button>
+        </div>
+
+        <div id="generated-codes-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </section>
+
+      <!-- ==================== TAB 4: JSON SYNC / EXPORT / IMPORT ==================== -->
+      <section id="admin-view-sync" class="hidden bg-obsidian-card border border-white/10 rounded-[2rem] p-6 sm:p-8 space-y-5">
+        <div class="border-b border-white/10 pb-4">
+          <h2 class="text-xl font-black text-coral">نقل ومزامنة البيانات بين الأجهزة (JSON)</h2>
+          <p class="text-xs text-white/70 mt-1">قم بتصدير ملف النسخة الاحتياطية للدروس والأكواد وصورة المدرس أو استيرادها على أي جهاز آخر</p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button onclick="exportCmsJson()" class="px-6 py-3.5 rounded-xl bg-energy text-royal-dark font-black text-sm cursor-pointer">
+            <i class="fa-solid fa-download ml-1"></i> تحميل نسخة البيانات (JSON)
+          </button>
+
+          <label class="px-6 py-3.5 rounded-xl bg-electric text-white font-black text-sm cursor-pointer inline-flex items-center gap-2">
+            <i class="fa-solid fa-upload"></i>
+            <span>استيراد ملف بيانات (JSON)</span>
+            <input type="file" accept=".json,application/json" onchange="importCmsJson(event)" class="hidden" />
+          </label>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: CLOUDINARY + TEACHER PORTRAIT SETTINGS ==================== -->
+      <section id="admin-view-cloud" class="hidden bg-obsidian-card border border-white/10 rounded-[2rem] p-6 sm:p-8 space-y-6">
+        <div class="border-b border-white/10 pb-4">
+          <h2 class="text-xl font-black text-mint">ربط Cloudinary المجاني + تغيير صورة المدرس</h2>
+          <p class="text-xs text-white/70 mt-1">اربط حساب Cloudinary المجاني (بدون فيزا) لرفع الفيديوهات والـ PDF وصورة المدرس ومزامنتها تلقائياً مع منصة الطلاب.</p>
+        </div>
+
+        <!-- Teacher Portrait Customization (Admin Only) -->
+        <div class="bg-obsidian/80 border border-energy/30 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-black text-energy">
+              <i class="fa-solid fa-user-tie ml-1"></i> صورة أ/ ريجي رجائي في الواجهة الرئيسية لمنصة الطلاب
+            </h3>
+            <span class="text-[11px] text-mint font-bold">تُحدَّث تلقائياً عند الطلاب</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-3 flex justify-center">
+              <div class="w-28 h-32 rounded-2xl bg-energy/20 border-2 border-energy overflow-hidden flex items-center justify-center">
+                <img id="admin-teacher-preview" src="" alt="صورة المدرس" class="hidden w-full h-full object-cover object-top" />
+                <div id="admin-teacher-placeholder" class="text-center p-2 text-xs text-white/70 font-bold">
+                  <i class="fa-solid fa-user-graduate text-2xl text-energy block mb-1"></i>
+                  الصورة الافتراضية
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-9 space-y-3">
+              <div>
+                <label class="block text-xs font-extrabold text-white/80 mb-1.5">رابط الصورة المباشر (مثل Google Sites أو Cloudinary)</label>
+                <input
+                  id="admin-teacher-photo-url"
+                  type="url"
+                  placeholder="https://lh3.googleusercontent.com/... أو رابط Cloudinary"
+                  class="ltr-input w-full rounded-xl bg-obsidian border border-white/15 focus:border-energy px-4 py-2.5 text-xs sm:text-sm font-bold text-white outline-none"
+                />
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="px-4 py-2.5 rounded-xl bg-electric hover:brightness-110 text-white font-black text-xs cursor-pointer inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>رفع صورة من جهازك (تُرفع لـ Cloudinary إذا كان مفعلاً)</span>
+                  <input type="file" accept="image/*" onchange="handleAdminTeacherPhotoUpload(event)" class="hidden" />
+                </label>
+
+                <button
+                  type="button"
+                  onclick="saveTeacherPortraitOnly()"
+                  class="px-4 py-2.5 rounded-xl bg-mint text-royal-dark font-black text-xs cursor-pointer"
+                >
+                  حفظ الصورة ومزامنتها
+                </button>
+
+                <button
+                  type="button"
+                  onclick="resetAdminTeacherPhoto()"
+                  class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-coral text-white font-bold text-xs cursor-pointer"
+                >
+                  استعادة الصورة الافتراضية
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cloudinary Cloud Config -->
+        <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-black text-mint">
+              <i class="fa-solid fa-cloud-arrow-up ml-1"></i> إعدادات حساب Cloudinary المجاني (بدون بطاقة بنكية)
+            </h3>
+            <span id="cloudinary-status-badge" class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-white/70">غير متصل حالياً</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold text-white/80 mb-1.5">Cloud Name (من لوحة Cloudinary)</label>
+              <input
+                id="cfg-cloud-name"
+                type="text"
+                placeholder="مثال: dxyz123abc"
+                class="ltr-input w-full rounded-xl bg-obsidian border border-white/15 focus:border-mint px-4 py-3 text-sm font-bold text-white outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-white/80 mb-1.5">Unsigned Upload Preset</label>
+              <input
+                id="cfg-upload-preset"
+                type="text"
+                placeholder="مثال: regi_unsigned"
+                class="ltr-input w-full rounded-xl bg-obsidian border border-white/15 focus:border-mint px-4 py-3 text-sm font-bold text-white outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-white/80 mb-1.5">رابط ملف المزامنة المباشر (يُحدّث تلقائياً عند الرفع)</label>
+            <input
+              id="cfg-manifest-url"
+              type="url"
+              readonly
+              placeholder="سيظهر هنا رابط ملف المزامنة السحابي تلقائياً بعد أول حفظ/رفع..."
+              class="ltr-input w-full rounded-xl bg-obsidian/60 border border-white/10 px-4 py-2.5 text-xs font-mono text-mint outline-none"
+            />
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 text-xs text-white/80 space-y-1 leading-relaxed">
+            <p class="font-black text-energy">طريقة تفعيل Cloudinary في دقيقتين (مجاناً 25 جيجابايت بدون فيزا):</p>
+            <p>1. افتح <span class="font-mono text-mint">cloudinary.com</span> وأنشئ حساباً مجانياً وانسخ <strong>Cloud Name</strong>.</p>
+            <p>2. من <strong>Settings → Upload → Upload presets</strong> اضغط <strong>Add upload preset</strong>، واجعل <strong>Signing Mode = Unsigned</strong>، ثم احفظه وانسخ اسمه هنا.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onclick="saveCloudinaryConfigAndSync()"
+              class="px-6 py-3.5 rounded-xl bg-mint hover:brightness-105 text-royal-dark font-black text-sm cursor-pointer shadow"
+            >
+              <i class="fa-solid fa-link ml-1"></i> حفظ بيانات Cloudinary ومزامنة المنصة
+            </button>
+
+            <button
+              type="button"
+              onclick="pullFromCloudinaryManifest()"
+              class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm cursor-pointer"
+            >
+              <i class="fa-solid fa-cloud-arrow-down ml-1"></i> سحب البيانات من السحابة الآن
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const CMS_STORAGE_KEY = 'regi_ragaiy_cms_bridge_v1';
+    const TEACHER_PASS = 'REGI2026';
+
+    const unitsByGrade = {
+      7: [
+        { id: 'g7-u1', title: 'Unit 1: The Cell' },
+        { id: 'g7-u2', title: 'Unit 2: Living Organisms & Adaptation' },
+        { id: 'g7-u3', title: 'Unit 3: Diversity & Classification' },
+        { id: 'g7-u4', title: 'Unit 4: Motion & Force' },
+        { id: 'g7-u5', title: 'Unit 5: Energy' },
+        { id: 'g7-u6', title: 'Unit 6: Light & Sound' },
+      ],
+      8: [
+        { id: 'g8-u1', title: 'Unit 1: The Cell & Periodicity of Elements' },
+        { id: 'g8-u2', title: 'Unit 2: Living Organisms & Adaptation (Atmosphere)' },
+        { id: 'g8-u3', title: 'Unit 3: Diversity & Classification (Fossils)' },
+        { id: 'g8-u4', title: 'Unit 4: Motion & Force (Oscillatory & Wave)' },
+        { id: 'g8-u5', title: 'Unit 5: Energy (Sound & Light Energy)' },
+        { id: 'g8-u6', title: 'Unit 6: Light & Sound (Reproduction)' },
+      ],
+    };
+
+    var cmsData = {
+      customLessons: [],
+      customCodes: [],
+      teacherPhotoUrl: '',
+      cloudinary: {
+        cloudName: 'gf0rurul',
+        uploadPreset: 'test platform',
+        manifestUrl: 'https://res.cloudinary.com/gf0rurul/raw/upload/regi_platform_manifest.json',
+      },
+      updatedAt: Date.now(),
+    };
+    window.cmsData = cmsData;
+// ... existing code ... -->
+    function updateCloudinaryStatusUI() {
+      const badge = document.getElementById('cloudinary-status-badge');
+      const cnInput = document.getElementById('cfg-cloud-name');
+      const upInput = document.getElementById('cfg-upload-preset');
+      const mfInput = document.getElementById('cfg-manifest-url');
+
+      if (cnInput && !cnInput.value) cnInput.value = cmsData.cloudinary.cloudName || 'gf0rurul';
+      if (upInput && !upInput.value) upInput.value = cmsData.cloudinary.uploadPreset || 'test platform';
+      if (mfInput) mfInput.value = cmsData.cloudinary.manifestUrl || '';
+
+      if (!badge) return;
+      if (isCloudinaryConfigured()) {
+        badge.textContent = `متصل بالسحابة (${cmsData.cloudinary.cloudName} • ${cmsData.cloudinary.uploadPreset})`;
+        badge.className = 'px-3 py-1 rounded-full bg-mint/20 text-xs font-black text-mint';
+      } else {
+        badge.textContent = 'أدخل Upload Preset لتفعيل المزامنة السحابية';
+        badge.className = 'px-3 py-1 rounded-full bg-energy/20 text-xs font-bold text-energy';
+      }
+    }
+
+    // ==================== INDEXEDDB LOCAL MEDIA FALLBACK ====================
+    const MEDIA_DB_NAME = 'regi_ragaiy_media_db';
+    const MEDIA_STORE_NAME = 'media_blobs';
+
+    function openMediaDb() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(MEDIA_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(MEDIA_STORE_NAME)) {
+            db.createObjectStore(MEDIA_STORE_NAME);
+          }
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function putLocalMedia(key, blob) {
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(MEDIA_STORE_NAME, 'readwrite');
+        tx.objectStore(MEDIA_STORE_NAME).put(blob, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    // ==================== CMS DATA LOAD / SAVE & CLOUDINARY SYNC ====================
+    function loadCmsData() {
+      try {
+        const raw = localStorage.getItem(CMS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          cmsData.customLessons = Array.isArray(parsed.customLessons) ? parsed.customLessons : [];
+          cmsData.customCodes = Array.isArray(parsed.customCodes) ? parsed.customCodes : [];
+          cmsData.teacherPhotoUrl = parsed.teacherPhotoUrl || '';
+          if (parsed.cloudinary) {
+            cmsData.cloudinary = {
+              cloudName: parsed.cloudinary.cloudName || 'gf0rurul',
+              uploadPreset: parsed.cloudinary.uploadPreset || 'test platform',
+              manifestUrl: parsed.cloudinary.manifestUrl || 'https://res.cloudinary.com/gf0rurul/raw/upload/regi_platform_manifest.json',
+            };
+          }
+        }
+      } catch (e) {
+        console.warn('Error loading CMS data:', e);
+      }
+      updateCloudinaryStatusUI();
+      updateAdminTeacherPreview();
+    }
+
+    function saveCmsData() {
+      cmsData.updatedAt = Date.now();
+      try {
+        localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(cmsData));
+      } catch (e) {
+        console.warn('Error saving CMS data to localStorage:', e);
+      }
+      refreshStatsAndLists();
+    }
+
+    function isCloudinaryConfigured() {
+      return Boolean(
+        cmsData.cloudinary &&
+        cmsData.cloudinary.cloudName &&
+        cmsData.cloudinary.cloudName.trim() &&
+        cmsData.cloudinary.uploadPreset &&
+        cmsData.cloudinary.uploadPreset.trim()
+      );
+    }
+
+    async function uploadFileToCloudinary(file, resourceType = 'auto', customPublicId = '') {
+      const cloudName = cmsData.cloudinary.cloudName.trim();
+      const uploadPreset = cmsData.cloudinary.uploadPreset.trim();
+      const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/${resourceType}/upload`;
+
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', uploadPreset);
+      if (customPublicId) {
+        formData.append('public_id', customPublicId);
+      }
+
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(`Cloudinary HTTP ${response.status}: ${errText}`);
+      }
+
+      const result = await response.json();
+      return result.secure_url;
+    }
+
+    async function pushManifestToCloudinary() {
+      if (!isCloudinaryConfigured()) return false;
+      try {
+        const manifestPayload = {
+          customLessons: cmsData.customLessons,
+          customCodes: cmsData.customCodes,
+          teacherPhotoUrl: cmsData.teacherPhotoUrl,
+          updatedAt: Date.now(),
+        };
+        const blob = new Blob([JSON.stringify(manifestPayload)], { type: 'application/json' });
+        const manifestFile = new File([blob], 'regi_platform_manifest.json', { type: 'application/json' });
+        const secureUrl = await uploadFileToCloudinary(manifestFile, 'raw', 'regi_platform_manifest');
+        if (secureUrl) {
+          cmsData.cloudinary.manifestUrl = secureUrl;
+          saveCmsData();
+          updateCloudinaryStatusUI();
+          return true;
+        }
+      } catch (err) {
+        console.warn('Cloudinary manifest sync skipped or blocked:', err);
+      }
+      return false;
+    }
+
+    async function pullFromCloudinaryManifest() {
+      const manifestUrl =
+        cmsData.cloudinary.manifestUrl ||
+        `https://res.cloudinary.com/${encodeURIComponent(cmsData.cloudinary.cloudName || 'gf0rurul')}/raw/upload/regi_platform_manifest.json`;
+
+      try {
+        const res = await fetch(`${manifestUrl}?t=${Date.now()}`);
+        if (!res.ok) throw new Error('Manifest not found yet on Cloudinary');
+        const remote = await res.json();
+        if (Array.isArray(remote.customLessons)) cmsData.customLessons = remote.customLessons;
+        if (Array.isArray(remote.customCodes)) cmsData.customCodes = remote.customCodes;
+        if (typeof remote.teacherPhotoUrl === 'string') cmsData.teacherPhotoUrl = remote.teacherPhotoUrl;
+        saveCmsData();
+        updateAdminTeacherPreview();
+        showAdminToast('تمت المزامنة السحابية', 'تم سحب أحدث الدروس والأكواد وصورة المدرس من Cloudinary بنجاح.', 'success');
+      } catch (err) {
+        showAdminToast('تنبيه المزامنة', 'لم يتم العثور على ملف سحابي سابق بعد — سيتم إنشاؤه عند أول حفظ أو رفع.', 'warning');
+      }
+    }
+
+    async function saveCloudinaryConfigAndSync() {
+      const cn = document.getElementById('cfg-cloud-name').value.trim() || 'gf0rurul';
+      const up = document.getElementById('cfg-upload-preset').value.trim() || 'test platform';
+
+      cmsData.cloudinary.cloudName = cn;
+      cmsData.cloudinary.uploadPreset = up;
+      if (!cmsData.cloudinary.manifestUrl) {
+        cmsData.cloudinary.manifestUrl = `https://res.cloudinary.com/${encodeURIComponent(cn)}/raw/upload/regi_platform_manifest.json`;
+      }
+
+      saveCmsData();
+      updateCloudinaryStatusUI();
+      const synced = await pushManifestToCloudinary();
+      if (synced) {
+        showAdminToast('تم الربط والمزامنة بنجاح', `متصل الآن بسحابة ${cn} (${up}) وتمت مزامنة البيانات.`, 'success');
+      } else {
+        showAdminToast('تم حفظ الإعدادات', 'تم حفظ بيانات Cloudinary محلياً وسيتم الرفع عند توفر اتصال مباشر.', 'info');
+      }
+    }
+
+    // ==================== TEACHER LOGIN & TABS ====================
+    function verifyTeacherLogin() {
+      const passInput = document.getElementById('admin-pass-input');
+      const val = passInput ? passInput.value.trim() : '';
+      if (val === TEACHER_PASS) {
+        sessionStorage.setItem('regi_teacher_auth', '1');
+        document.getElementById('teacher-login-gate').classList.add('hidden');
+        document.getElementById('teacher-dashboard-app').classList.remove('hidden');
+        loadCmsData();
+        populateUnitDropdown();
+        renderFiveQuizInputs();
+        refreshStatsAndLists();
+        showAdminToast('مرحباً أ/ ريجي رجائي', 'تم تسجيل الدخول إلى لوحة التحكم بنجاح.', 'success');
+      } else {
+        showAdminToast('كلمة المرور غير صحيحة', 'تأكد من إدخال كلمة المرور الصحيحة (REGI2026).', 'warning');
+      }
+    }
+
+    function logoutTeacher() {
+      sessionStorage.removeItem('regi_teacher_auth');
+      document.getElementById('teacher-dashboard-app').classList.add('hidden');
+      document.getElementById('teacher-login-gate').classList.remove('hidden');
+    }
+
+    function switchAdminTab(tabKey) {
+      const tabs = ['add', 'manage', 'codes', 'sync', 'cloud'];
+      tabs.forEach((key) => {
+        const view = document.getElementById(`admin-view-${key}`);
+        const btn = document.getElementById(`admin-tab-${key}`);
+        if (!view || !btn) return;
+        if (key === tabKey) {
+          view.classList.remove('hidden');
+          btn.className = 'px-5 py-3 rounded-xl font-black text-sm bg-energy text-royal-dark flex items-center gap-2 cursor-pointer';
+        } else {
+          view.classList.add('hidden');
+          btn.className = 'px-5 py-3 rounded-xl font-black text-sm bg-obsidian-card text-white/80 hover:text-white border border-white/10 flex items-center gap-2 cursor-pointer';
+        }
+      });
+      if (tabKey === 'manage') renderManageLessonsList();
+      if (tabKey === 'codes') renderGeneratedCodesList();
+      if (tabKey === 'cloud') {
+        updateCloudinaryStatusUI();
+        updateAdminTeacherPreview();
+      }
+    }
+
+    function showAdminToast(title, message, type = 'success') {
+      const container = document.getElementById('admin-toast-container');
+      if (!container) return;
+      const styles = {
+        success: 'bg-mint text-royal-dark border-white',
+        warning: 'bg-coral text-white border-white/20',
+        info: 'bg-energy text-royal-dark border-white',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-2xl p-4 shadow-2xl border-2 ${styles[type] || styles.success} transition-all duration-300`;
+      el.innerHTML = `<p class="font-black text-sm">${title}</p><p class="text-xs font-bold opacity-90 mt-0.5">${message}</p>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 4000);
+    }
+
+    // ==================== TEACHER PORTRAIT MANAGEMENT ====================
+    function updateAdminTeacherPreview() {
+      const previewImg = document.getElementById('admin-teacher-preview');
+      const placeholder = document.getElementById('admin-teacher-placeholder');
+      const urlInput = document.getElementById('admin-teacher-photo-url');
+
+      if (urlInput && cmsData.teacherPhotoUrl) {
+        urlInput.value = cmsData.teacherPhotoUrl;
+      }
+
+      if (previewImg && placeholder) {
+        if (cmsData.teacherPhotoUrl && cmsData.teacherPhotoUrl.trim()) {
+          previewImg.src = cmsData.teacherPhotoUrl.trim();
+          previewImg.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+        } else {
+          previewImg.src = '';
+          previewImg.classList.add('hidden');
+          placeholder.classList.remove('hidden');
+        }
+      }
+    }
+
+    async function handleAdminTeacherPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      showAdminToast('جاري معالجة الصورة...', 'يتم تجهيز ورفع صورة المدرس ومزامنتها.', 'info');
+
+      if (isCloudinaryConfigured()) {
+        try {
+          const uploadedUrl = await uploadFileToCloudinary(file, 'image');
+          cmsData.teacherPhotoUrl = uploadedUrl;
+          document.getElementById('admin-teacher-photo-url').value = uploadedUrl;
+          saveCmsData();
+          updateAdminTeacherPreview();
+          await pushManifestToCloudinary();
+          showAdminToast('تم رفع الصورة على Cloudinary!', 'تم تحديث صورة المدرس في منصة الطلاب بنجاح.', 'success');
+          return;
+        } catch (err) {
+          console.warn('Cloudinary image upload failed, falling back to compressed data URL:', err);
+        }
+      }
+
+      const reader = new FileReader();
+      reader.onload = async function (e) {
+        const img = new Image();
+        img.onload = async function () {
+          const canvas = document.createElement('canvas');
+          const maxW = 650;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          cmsData.teacherPhotoUrl = dataUrl;
+          document.getElementById('admin-teacher-photo-url').value = dataUrl;
+          saveCmsData();
+          updateAdminTeacherPreview();
+          await pushManifestToCloudinary();
+          showAdminToast('تم حفظ الصورة!', 'تم تحديث صورة أ/ ريجي رجائي ومزامنتها مع منصة الطلاب.', 'success');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveTeacherPortraitOnly() {
+      const urlVal = document.getElementById('admin-teacher-photo-url').value.trim();
+      cmsData.teacherPhotoUrl = urlVal;
+      saveCmsData();
+      updateAdminTeacherPreview();
+      await pushManifestToCloudinary();
+      showAdminToast('تم حفظ الصورة', 'تم تحديث صورة المدرس في الصفحة الرئيسية لمنصة الطلاب.', 'success');
+    }
+
+    async function resetAdminTeacherPhoto() {
+      cmsData.teacherPhotoUrl = '';
+      document.getElementById('admin-teacher-photo-url').value = '';
+      saveCmsData();
+      updateAdminTeacherPreview();
+      await pushManifestToCloudinary();
+      showAdminToast('تمت الاستعادة', 'تمت إعادة صورة المدرس الافتراضية.', 'info');
+    }
+
+    // ==================== LESSON UPLOAD & MANAGEMENT ====================
+    const selectedVideoFiles = { '1080p': null, '720p': null, '480p': null, '360p': null };
+    let selectedPdfFile = null;
+
+    function populateUnitDropdown() {
+      const grade = Number(document.getElementById('form-grade').value || 8);
+      const unitSelect = document.getElementById('form-unit');
+      const list = unitsByGrade[grade] || [];
+      unitSelect.innerHTML = list.map((u) => `<option value="${u.id}">${u.title}</option>`).join('');
+    }
+
+    function handleVideoFileSelect(input, quality) {
+      const file = input.files && input.files[0];
+      selectedVideoFiles[quality] = file || null;
+      const statusEl = document.getElementById(`file-status-${quality}`);
+      if (statusEl) {
+        statusEl.textContent = file
+          ? `تم اختيار: ${file.name} (${(file.size / (1024 * 1024)).toFixed(1)} MB)`
+          : 'لم يتم اختيار ملف';
+        statusEl.className = file ? 'text-[11px] text-mint font-bold' : 'text-[11px] text-white/50';
+      }
+    }
+
+    function handlePdfFileSelect(input) {
+      const file = input.files && input.files[0];
+      selectedPdfFile = file || null;
+      const statusEl = document.getElementById('file-status-pdf');
+      if (statusEl) {
+        statusEl.textContent = file
+          ? `تم اختيار: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`
+          : 'لم يتم اختيار ملف PDF';
+        statusEl.className = file ? 'text-[11px] text-mint font-bold' : 'text-[11px] text-white/50';
+      }
+    }
+
+    function renderFiveQuizInputs() {
+      const container = document.getElementById('five-quiz-inputs');
+      if (!container) return;
+      let html = '';
+      for (let i = 0; i < 5; i++) {
+        html += `
+          <div class="bg-obsidian-card border border-white/10 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-energy">السؤال رقم (${i + 1})</span>
+              <select id="q-correct-${i}" class="rounded-lg bg-obsidian border border-white/15 px-2.5 py-1 text-xs font-bold text-mint outline-none">
+                <option value="0">الإجابة الصحيحة: الاختيار A</option>
+                <option value="1">الإجابة الصحيحة: الاختيار B</option>
+                <option value="2">الإجابة الصحيحة: الاختيار C</option>
+                <option value="3">الإجابة الصحيحة: الاختيار D</option>
+              </select>
+            </div>
+            <input
+              id="q-text-${i}"
+              type="text"
+              placeholder="اكتب نص السؤال رقم ${i + 1} (اختياري - إذا تُرك فارغاً تُستخدم أسئلة المراجعة الافتراضية)"
+              class="ltr-input w-full rounded-lg bg-obsidian border border-white/15 px-3 py-2 text-xs font-bold text-white outline-none"
+            />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="q-opt-${i}-0" type="text" placeholder="الاختيار A" class="ltr-input rounded-lg bg-obsidian border border-white/10 px-3 py-1.5 text-xs text-white outline-none" />
+              <input id="q-opt-${i}-1" type="text" placeholder="الاختيار B" class="ltr-input rounded-lg bg-obsidian border border-white/10 px-3 py-1.5 text-xs text-white outline-none" />
+              <input id="q-opt-${i}-2" type="text" placeholder="الاختيار C" class="ltr-input rounded-lg bg-obsidian border border-white/10 px-3 py-1.5 text-xs text-white outline-none" />
+              <input id="q-opt-${i}-3" type="text" placeholder="الاختيار D" class="ltr-input rounded-lg bg-obsidian border border-white/10 px-3 py-1.5 text-xs text-white outline-none" />
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    async function handleSaveNewLesson(event) {
+      event.preventDefault();
+      const submitBtn = document.getElementById('save-lesson-submit-btn');
+      const origHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري رفع الملفات ومزامنة الدرس...</span>';
+
+      try {
+        const grade = Number(document.getElementById('form-grade').value);
+        const unitId = document.getElementById('form-unit').value;
+        const isFree = document.getElementById('form-access').value === 'free';
+        const title = document.getElementById('form-title').value.trim();
+        const duration = document.getElementById('form-duration').value.trim() || '20:00';
+        const tip = document.getElementById('form-tip').value.trim();
+        const summaryRaw = document.getElementById('form-summary-points').value.trim();
+        const summaryPoints = summaryRaw
+          ? summaryRaw.split('\n').map((s) => s.trim()).filter(Boolean)
+          : [];
+
+        const lessonId = `custom-${Date.now()}`;
+        const cloudUrls = {};
+        const localMediaKeys = {};
+
+        for (const q of ['1080p', '720p', '480p', '360p']) {
+          const file = selectedVideoFiles[q];
+          if (!file) continue;
+
+          if (isCloudinaryConfigured()) {
+            try {
+              const url = await uploadFileToCloudinary(file, 'video');
+              cloudUrls[q] = url;
+            } catch (uploadErr) {
+              console.warn(`Cloudinary video upload (${q}) failed, falling back to local storage:`, uploadErr);
+              const mediaKey = `${lessonId}-video-${q}`;
+              await putLocalMedia(mediaKey, file);
+              localMediaKeys[q] = mediaKey;
+            }
+          } else {
+            const mediaKey = `${lessonId}-video-${q}`;
+            await putLocalMedia(mediaKey, file);
+            localMediaKeys[q] = mediaKey;
+          }
+        }
+
+        let pdfCloudUrl = '';
+        let pdfLocalKey = '';
+        if (selectedPdfFile) {
+          if (isCloudinaryConfigured()) {
+            try {
+              pdfCloudUrl = await uploadFileToCloudinary(selectedPdfFile, 'raw');
+            } catch (pdfErr) {
+              console.warn('Cloudinary PDF upload failed, falling back to local storage:', pdfErr);
+              pdfLocalKey = `${lessonId}-pdf`;
+              await putLocalMedia(pdfLocalKey, selectedPdfFile);
+            }
+          } else {
+            pdfLocalKey = `${lessonId}-pdf`;
+            await putLocalMedia(pdfLocalKey, selectedPdfFile);
+          }
+        }
+
+        const customQuiz = [];
+        for (let i = 0; i < 5; i++) {
+          const qText = document.getElementById(`q-text-${i}`).value.trim();
+          const opts = [
+            document.getElementById(`q-opt-${i}-0`).value.trim(),
+            document.getElementById(`q-opt-${i}-1`).value.trim(),
+            document.getElementById(`q-opt-${i}-2`).value.trim(),
+            document.getElementById(`q-opt-${i}-3`).value.trim(),
+          ];
+          const correct = Number(document.getElementById(`q-correct-${i}`).value || 0);
+          if (qText && opts.every(Boolean)) {
+            customQuiz.push({
+              q: `${i + 1}. ${qText}`,
+              options: opts,
+              correct,
+              explanation: `Correct option: ${opts[correct]}`,
+            });
+          }
+        }
+
+        const newLesson = {
+          id: lessonId,
+          grade,
+          unitId,
+          title,
+          free: isFree,
+          duration,
+          tip,
+          summaryPoints,
+          cloudUrls,
+          localMediaKeys,
+          pdfCloudUrl,
+          pdfLocalKey,
+          quiz: customQuiz,
+          createdAt: new Date().toISOString(),
+        };
+
+        cmsData.customLessons.push(newLesson);
+        saveCmsData();
+        await pushManifestToCloudinary();
+
+        document.getElementById('lesson-upload-form').reset();
+        populateUnitDropdown();
+        Object.keys(selectedVideoFiles).forEach((k) => {
+          selectedVideoFiles[k] = null;
+          const st = document.getElementById(`file-status-${k}`);
+          if (st) {
+            st.textContent = 'لم يتم اختيار ملف';
+            st.className = 'text-[11px] text-white/50';
+          }
+        });
+        selectedPdfFile = null;
+        const pdfSt = document.getElementById('file-status-pdf');
+        if (pdfSt) {
+          pdfSt.textContent = 'لم يتم اختيار ملف PDF';
+          pdfSt.className = 'text-[11px] text-white/50';
+        }
+
+        showAdminToast('تم نشر الدرس بنجاح!', 'تم حفظ الدرس ومزامنته مع منصة الطلاب.', 'success');
+      } catch (err) {
+        showAdminToast('حدث خطأ أثناء الحفظ', err.message || 'يرجى المحاولة مرة أخرى.', 'warning');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = origHtml;
+      }
+    }
+
+    function renderManageLessonsList() {
+      const container = document.getElementById('manage-lessons-list');
+      if (!container) return;
+      if (!cmsData.customLessons.length) {
+        container.innerHTML = `<div class="p-8 text-center rounded-2xl bg-obsidian/60 border border-white/10 text-xs sm:text-sm text-white/60">لا توجد دروس مضافة يدوياً بعد. استخدم تبويب "رفع درس جديد" لإضافة أول درس.</div>`;
+        return;
+      }
+
+      container.innerHTML = cmsData.customLessons
+        .map(
+          (lesson) => `
+          <div class="p-4 rounded-2xl bg-obsidian border border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-electric/30 text-mint text-xs font-black">Grade ${lesson.grade}</span>
+                <span class="px-2.5 py-0.5 rounded-md ${lesson.free ? 'bg-mint/20 text-mint' : 'bg-energy/20 text-energy'} text-xs font-bold">${lesson.free ? 'مجاني' : 'مدفوع'}</span>
+              </div>
+              <p class="font-black text-sm sm:text-base text-white mt-1.5">${lesson.title}</p>
+              <p class="text-[11px] text-white/50 mt-0.5">المدة: ${lesson.duration} • الأسئلة: ${lesson.quiz ? lesson.quiz.length : 0}</p>
+            </div>
+            <button
+              onclick="deleteCustomLesson('${lesson.id}')"
+              class="px-4 py-2 rounded-xl bg-coral/20 hover:bg-coral text-coral hover:text-white font-black text-xs cursor-pointer transition-colors"
+            >
+              <i class="fa-solid fa-trash ml-1"></i> حذف الدرس
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    async function deleteCustomLesson(lessonId) {
+      cmsData.customLessons = cmsData.customLessons.filter((l) => l.id !== lessonId);
+      saveCmsData();
+      renderManageLessonsList();
+      await pushManifestToCloudinary();
+      showAdminToast('تم حذف الدرس', 'تمت إزالة الدرس ومزامنة التحديث.', 'info');
+    }
+
+    // ==================== ACTIVATION CODES GENERATOR ====================
+    async function generateNewStudentCode() {
+      const plan = document.getElementById('code-gen-plan').value;
+      const note = document.getElementById('code-gen-note').value.trim() || 'كود اشتراك طالب';
+      const prefix = plan === '7' ? 'REGI-G7' : plan === '8' ? 'REGI-G8' : 'VIP-ALL';
+      const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const code = `${prefix}-${rand}`;
+
+      cmsData.customCodes.unshift({
+        code,
+        plan,
+        note,
+        createdAt: new Date().toLocaleDateString('ar-EG'),
+      });
+      document.getElementById('code-gen-note').value = '';
+      saveCmsData();
+      renderGeneratedCodesList();
+      await pushManifestToCloudinary();
+      showAdminToast('تم توليد الكود بنجاح', `الكود الجديد: ${code} جاهز للاستخدام في منصة الطلاب.`, 'success');
+    }
+
+    function renderGeneratedCodesList() {
+      const container = document.getElementById('generated-codes-list');
+      if (!container) return;
+      if (!cmsData.customCodes.length) {
+        container.innerHTML = `<div class="col-span-full p-6 text-center rounded-2xl bg-obsidian/60 border border-white/10 text-xs text-white/60">لم تقم بتوليد أكواد مخصصة بعد.</div>`;
+        return;
+      }
+
+      container.innerHTML = cmsData.customCodes
+        .map(
+          (item) => `
+          <div class="p-4 rounded-2xl bg-obsidian border border-white/15 flex items-center justify-between gap-2">
+            <div>
+              <span class="font-mono font-black text-base text-energy select-all block">${item.code}</span>
+              <span class="text-[11px] text-mint font-bold block">${item.plan === 'all' ? 'VIP (Grade 7 + 8)' : 'Grade ' + item.plan} • ${item.note}</span>
+            </div>
+            <button onclick="deleteCustomCode('${item.code}')" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-coral text-white text-xs cursor-pointer">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    async function deleteCustomCode(code) {
+      cmsData.customCodes = cmsData.customCodes.filter((c) => c.code !== code);
+      saveCmsData();
+      renderGeneratedCodesList();
+      await pushManifestToCloudinary();
+    }
+
+    // ==================== JSON EXPORT / IMPORT & STATS ====================
+    function exportCmsJson() {
+      const blob = new Blob([JSON.stringify(cmsData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `regi-ragaiy-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importCmsJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported.customLessons)) cmsData.customLessons = imported.customLessons;
+          if (Array.isArray(imported.customCodes)) cmsData.customCodes = imported.customCodes;
+          if (typeof imported.teacherPhotoUrl === 'string') cmsData.teacherPhotoUrl = imported.teacherPhotoUrl;
+          saveCmsData();
+          updateAdminTeacherPreview();
+          await pushManifestToCloudinary();
+          showAdminToast('تم استيراد البيانات', 'تم تحديث الدروس والأكواد بنجاح.', 'success');
+        } catch (err) {
+          showAdminToast('ملف غير صالح', 'تعذر قراءة ملف JSON المختار.', 'warning');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function refreshStatsAndLists() {
+      const total = cmsData.customLessons.length;
+      const g7 = cmsData.customLessons.filter((l) => Number(l.grade) === 7).length;
+      const g8 = cmsData.customLessons.filter((l) => Number(l.grade) === 8).length;
+      const codes = cmsData.customCodes.length;
+
+      const elTotal = document.getElementById('stat-total-lessons');
+      const elG7 = document.getElementById('stat-g7-lessons');
+      const elG8 = document.getElementById('stat-g8-lessons');
+      const elCodes = document.getElementById('stat-active-codes');
+
+      if (elTotal) elTotal.textContent = total;
+      if (elG7) elG7.textContent = g7;
+      if (elG8) elG8.textContent = g8;
+      if (elCodes) elCodes.textContent = codes;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCmsData();
+      populateUnitDropdown();
+      renderFiveQuizInputs();
+      refreshStatsAndLists();
+
+      if (sessionStorage.getItem('regi_teacher_auth') === '1') {
+        document.getElementById('teacher-login-gate').classList.add('hidden');
+        document.getElementById('teacher-dashboard-app').classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

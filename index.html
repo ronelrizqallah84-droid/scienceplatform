@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regi Ragaiy | Grade 7 & Grade 8 Preparatory Science Platform</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700;1,800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome 6 -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            script: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            royal: {
+              DEFAULT: '#0B22A8',
+              light: '#102AD4',
+              dark: '#061473',
+            },
+            energy: {
+              DEFAULT: '#FFE600',
+              hover: '#F2D900',
+            },
+            coral: '#FF5714',
+            mint: '#57F2B6',
+            electric: '#6D28D9',
+            obsidian: {
+              DEFAULT: '#0F1117',
+              card: '#171A24',
+              border: '#252A38',
+            },
+          },
+          boxShadow: {
+            'glow-yellow': '0 10px 30px -5px rgba(255, 230, 0, 0.45)',
+            'glow-purple': '0 10px 30px -5px rgba(109, 40, 217, 0.45)',
+            'card-pop': '0 20px 40px -15px rgba(0, 0, 0, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 85% 10%, #102ad4 0%, #0b22a8 48%, #061473 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .dot-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.3) 2px, transparent 2px);
+      background-size: 16px 16px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #061473;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ffe600;
+      border-radius: 9999px;
+    }
+
+    @keyframes watermarkDrift {
+      0% { top: 12%; left: 8%; transform: rotate(-10deg) scale(1); }
+      25% { top: 66%; left: 24%; transform: rotate(7deg) scale(1.03); }
+      50% { top: 38%; left: 56%; transform: rotate(-7deg) scale(0.98); }
+      75% { top: 16%; left: 62%; transform: rotate(9deg) scale(1.02); }
+      100% { top: 12%; left: 8%; transform: rotate(-10deg) scale(1); }
+    }
+
+    .piracy-watermark {
+      animation: watermarkDrift 18s ease-in-out infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printable-summary-area,
+      #printable-summary-area * { visibility: visible; }
+      #printable-summary-area {
+        position: fixed;
+        inset: 0;
+        background: white !important;
+        color: black !important;
+        padding: 32px !important;
+        z-index: 99999;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-energy selection:text-royal-dark">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== 1. TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-royal/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-energy text-royal-dark flex items-center justify-center font-black text-xl shadow-glow-yellow group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-atom"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-xl font-black tracking-tight text-white">Regi</span>
+          <span class="block text-lg font-black tracking-tight text-energy -mt-1">Ragaiy</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-white/90">
+        <a href="#home" class="text-white border-b-2 border-energy pb-1">Home</a>
+        <button onclick="selectGradeAndScroll(7)" class="hover:text-energy transition-colors cursor-pointer">Grade 7</button>
+        <button onclick="selectGradeAndScroll(8)" class="hover:text-energy transition-colors cursor-pointer">Grade 8</button>
+        <a href="#features" class="hover:text-energy transition-colors">Features</a>
+        <a href="#unlock-methods" class="hover:text-energy transition-colors">Pricing</a>
+        <a href="#contact" class="hover:text-energy transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right: Sync Status, Student XP Badge & Student Login Button -->
+      <div class="flex items-center gap-2.5">
+        <div id="cloud-sync-pill" class="hidden md:flex items-center gap-1.5 bg-white/10 border border-white/15 px-3 py-1.5 rounded-xl text-xs font-extrabold text-white/80">
+          <i class="fa-solid fa-cloud text-energy"></i>
+          <span id="cloud-sync-label">Local Sync</span>
+        </div>
+
+        <div id="nav-xp-pill" class="hidden sm:flex items-center gap-1.5 bg-white/10 border border-white/15 px-3 py-1.5 rounded-xl text-xs font-extrabold text-energy">
+          <i class="fa-solid fa-bolt"></i>
+          <span id="xp-display">150 XP</span>
+        </div>
+
+        <button
+          id="auth-nav-btn"
+          onclick="openAuthOrAccountModal()"
+          class="bg-energy hover:bg-energy-hover text-royal-dark font-extrabold text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-glow-yellow flex items-center gap-2 transition-all active:scale-95 cursor-pointer"
+        >
+          <i class="fa-regular fa-user"></i>
+          <span id="auth-btn-label">Student Login</span>
+        </button>
+
+        <button
+          onclick="toggleMobileMenu()"
+          aria-label="Open Navigation Menu"
+          class="lg:hidden w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
+        >
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-royal-dark/95 border-b border-white/15 px-6 py-4 space-y-3 text-sm font-bold">
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 text-energy">Home</a>
+      <button onclick="selectGradeAndScroll(7); toggleMobileMenu();" class="block w-full text-left py-2 hover:text-energy">Grade 7 Science</button>
+      <button onclick="selectGradeAndScroll(8); toggleMobileMenu();" class="block w-full text-left py-2 hover:text-energy">Grade 8 Science</button>
+      <a href="#features" onclick="toggleMobileMenu()" class="block py-2 hover:text-energy">Features</a>
+      <a href="#unlock-methods" onclick="toggleMobileMenu()" class="block py-2 hover:text-energy">Pricing & EasyKash</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO BANNER ==================== -->
+  <section id="home" class="relative pt-10 pb-14 lg:pt-14 lg:pb-20 overflow-hidden">
+    <div class="hidden md:block absolute top-16 right-6 w-20 h-36 dot-grid opacity-60 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-7 text-left space-y-6 z-10">
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-mint">
+            <span class="w-2 h-2 rounded-full bg-mint animate-ping"></span>
+            <span>Egyptian Preparatory Science Curriculum • Term 1 & 2</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-[4rem] font-black leading-[1.12] tracking-tight">
+            <span class="block text-white">Science</span>
+            <span class="block text-energy mt-1">Made Easy</span>
+            <span class="block text-white text-3xl sm:text-5xl mt-2">with Mr. Regi Ragaiy</span>
+          </h1>
+
+          <p class="text-white/85 text-base sm:text-xl font-medium max-w-xl leading-relaxed">
+            Exclusive paid science platform for Grade 7 & Grade 8 students — simplified visual lessons, instant EasyKash checkout, and smart exam quizzes.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl pt-2">
+            <div class="flex flex-col items-center text-center gap-2 p-3 rounded-2xl bg-white/5 border border-white/10">
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-mint text-lg">
+                <i class="fa-regular fa-circle-play"></i>
+              </div>
+              <span class="text-xs font-bold leading-snug">Protected<br/>Videos</span>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-2 p-3 rounded-2xl bg-white/5 border border-white/10">
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-energy text-lg">
+                <i class="fa-regular fa-file-lines"></i>
+              </div>
+              <span class="text-xs font-bold leading-snug">PDF<br/>Summaries</span>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-2 p-3 rounded-2xl bg-white/5 border border-white/10">
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-mint text-lg">
+                <i class="fa-solid fa-list-check"></i>
+              </div>
+              <span class="text-xs font-bold leading-snug">Interactive<br/>Quizzes</span>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-2 p-3 rounded-2xl bg-white/5 border border-white/10">
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-energy text-lg">
+                <i class="fa-solid fa-lock"></i>
+              </div>
+              <span class="text-xs font-bold leading-snug">Locked<br/>Units</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Teacher Arch Backdrop (Managed Exclusively from Teacher Admin Dashboard) -->
+        <div class="lg:col-span-5 relative flex justify-center items-end pt-4">
+          <div class="relative w-full max-w-[400px] mx-auto">
+            <div class="w-72 h-80 sm:w-80 sm:h-96 mx-auto bg-energy rounded-t-full rounded-b-[2.5rem] relative overflow-hidden shadow-2xl border-4 border-white/20 flex items-end justify-center">
+              <svg class="absolute top-6 left-6 w-16 h-16 text-royal/15 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <ellipse cx="50" cy="50" rx="42" ry="16" stroke="currentColor" stroke-width="4" transform="rotate(30 50 50)"/>
+                <ellipse cx="50" cy="50" rx="42" ry="16" stroke="currentColor" stroke-width="4" transform="rotate(-30 50 50)"/>
+                <ellipse cx="50" cy="50" rx="42" ry="16" stroke="currentColor" stroke-width="4" transform="rotate(90 50 50)"/>
+                <circle cx="50" cy="50" r="6" fill="currentColor"/>
+              </svg>
+
+              <img
+                id="hero-teacher-photo"
+                src=""
+                alt="Mr. Regi Ragaiy"
+                class="hidden w-full h-full object-cover object-top relative z-10"
+              />
+
+              <svg id="hero-teacher-svg" viewBox="0 0 320 380" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 380 C45 295, 95 270, 160 270 C225 270, 275 295, 280 380 Z" fill="#141824"/>
+                <polygon points="132,270 188,270 160,345" fill="#F8FAFC"/>
+                <polygon points="154,274 166,274 169,325 160,342 151,325" fill="#0B22A8"/>
+                <polygon points="132,270 112,315 145,355 160,345" fill="#1F2536"/>
+                <polygon points="188,270 208,315 175,355 160,345" fill="#1F2536"/>
+                <rect x="142" y="232" width="36" height="44" rx="14" fill="#DDA67E"/>
+                <ellipse cx="105" cy="175" rx="10" ry="18" fill="#D49A72"/>
+                <ellipse cx="215" cy="175" rx="10" ry="18" fill="#D49A72"/>
+                <path d="M106 145 C106 95, 214 95, 214 145 L210 198 C206 234, 184 250, 160 250 C136 250, 114 234, 110 198 Z" fill="#E8B48E"/>
+                <path d="M104 150 C100 92, 132 76, 165 78 C198 76, 222 98, 216 150 C212 122, 198 112, 160 112 C122 112, 108 122, 104 150 Z" fill="#18181B"/>
+                <path d="M123 148 Q138 142 150 148" stroke="#18181B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <path d="M170 148 Q182 142 197 148" stroke="#18181B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <rect x="119" y="154" width="36" height="24" rx="7" fill="rgba(255,255,255,0.18)" stroke="#111827" stroke-width="4"/>
+                <rect x="165" y="154" width="36" height="24" rx="7" fill="rgba(255,255,255,0.18)" stroke="#111827" stroke-width="4"/>
+                <line x1="155" y1="164" x2="165" y2="164" stroke="#111827" stroke-width="4"/>
+                <circle cx="137" cy="166" r="4" fill="#111827"/>
+                <circle cx="183" cy="166" r="4" fill="#111827"/>
+                <circle cx="138.5" cy="164.5" r="1.3" fill="#FFFFFF"/>
+                <circle cx="184.5" cy="164.5" r="1.3" fill="#FFFFFF"/>
+                <path d="M160 165 L156 190 L165 192" stroke="#C58B63" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                <path d="M111 186 C113 226, 134 248, 160 248 C186 248, 207 226, 209 186 C203 206, 190 216, 160 216 C130 216, 117 206, 111 186 Z" fill="#27272A" opacity="0.92"/>
+                <path d="M140 205 Q160 198 180 205 Q176 212 160 211 Q144 212 140 205 Z" fill="#18181B"/>
+                <path d="M145 216 Q160 229 175 216 Z" fill="#FFFFFF"/>
+                <rect x="78" y="312" width="164" height="44" rx="22" fill="#1F2536" stroke="#0F131D" stroke-width="3"/>
+                <rect x="92" y="334" width="142" height="38" rx="19" fill="#141824"/>
+              </svg>
+            </div>
+
+            <div class="animate-float absolute bottom-8 -right-2 sm:-right-6 z-20 bg-mint text-royal-dark px-5 py-4 rounded-3xl shadow-2xl border-2 border-white/60 text-center">
+              <p class="font-script italic font-extrabold text-2xl sm:text-3xl leading-none text-royal-dark">
+                Regi<br/>Ragaiy
+              </p>
+              <div class="h-0.5 w-10 bg-royal-dark/25 mx-auto my-2"></div>
+              <p class="text-xs font-extrabold text-royal-dark/90">Prep Science<br/>Teacher</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. FOUR COLOR-CODED FEATURE CARDS ==================== -->
+  <section id="features" class="py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-coral text-obsidian rounded-[2rem] p-7 flex flex-col justify-between min-h-[270px] shadow-card-pop hover:-translate-y-1.5 transition-transform">
+          <div>
+            <div class="w-12 h-12 rounded-2xl border-2 border-obsidian/80 flex items-center justify-center text-xl mb-6">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="text-2xl font-black leading-snug mb-3">Exclusive Protected<br/>Content</h3>
+            <p class="text-sm font-semibold text-obsidian/85 leading-relaxed">
+              All video lessons and study sheets are protected with dynamic student watermarking.
+            </p>
+          </div>
+          <span class="text-2xl font-black mt-6 block">01</span>
+        </div>
+
+        <div class="bg-mint text-obsidian rounded-[2rem] p-7 flex flex-col justify-between min-h-[270px] shadow-card-pop hover:-translate-y-1.5 transition-transform">
+          <div>
+            <div class="w-12 h-12 rounded-2xl border-2 border-obsidian/80 flex items-center justify-center text-xl mb-6">
+              <i class="fa-solid fa-play"></i>
+            </div>
+            <h3 class="text-2xl font-black leading-snug mb-3">Simplified Explanation<br/>& Unique Style</h3>
+            <p class="text-sm font-semibold text-obsidian/85 leading-relaxed">
+              Complex science concepts broken down with real-life examples and visual diagrams.
+            </p>
+          </div>
+          <span class="text-2xl font-black mt-6 block">02</span>
+        </div>
+
+        <div class="bg-electric text-white rounded-[2rem] p-7 flex flex-col justify-between min-h-[270px] shadow-card-pop hover:-translate-y-1.5 transition-transform">
+          <div>
+            <div class="w-12 h-12 rounded-2xl border-2 border-white/80 flex items-center justify-center text-xl mb-6">
+              <i class="fa-regular fa-file-pdf"></i>
+            </div>
+            <h3 class="text-2xl font-black leading-snug mb-3">Print-Ready PDF<br/>Summaries</h3>
+            <p class="text-sm font-medium text-white/85 leading-relaxed">
+              Concise revision notes, formulas, and exam Q&As ready to download and print.
+            </p>
+          </div>
+          <span class="text-2xl font-black mt-6 block text-white/90">03</span>
+        </div>
+
+        <div class="bg-energy text-obsidian rounded-[2rem] p-7 flex flex-col justify-between min-h-[270px] shadow-card-pop hover:-translate-y-1.5 transition-transform">
+          <div>
+            <div class="w-12 h-12 rounded-2xl border-2 border-obsidian/80 flex items-center justify-center text-xl mb-6">
+              <i class="fa-solid fa-clipboard-question"></i>
+            </div>
+            <h3 class="text-2xl font-black leading-snug mb-3">Smart Interactive<br/>Quizzes</h3>
+            <p class="text-sm font-semibold text-obsidian/85 leading-relaxed">
+              Test your mastery after every lesson with instant grading, explanations, and XP.
+            </p>
+          </div>
+          <span class="text-2xl font-black mt-6 block">04</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. DARK CURRICULUM SECTION ==================== -->
+  <section id="curriculum" class="py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-obsidian border border-obsidian-border rounded-[2.25rem] p-6 sm:p-10 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
+          <div class="text-left">
+            <span class="text-xs font-bold text-white/60 uppercase tracking-wider block mb-1">Available Curricula</span>
+            <h2 class="text-3xl sm:text-4xl font-black">
+              Choose Your Grade <span class="text-mint">& Start</span> Learning
+            </h2>
+            <div class="w-14 h-1 bg-energy rounded-full mt-2"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="inline-flex bg-obsidian-card p-1.5 rounded-2xl border border-white/10">
+              <button
+                id="tab-grade-7"
+                onclick="switchGrade(7)"
+                class="px-6 py-3 rounded-xl font-extrabold text-sm sm:text-base transition-all cursor-pointer text-white/75 hover:text-white"
+              >
+                Grade 7
+              </button>
+              <button
+                id="tab-grade-8"
+                onclick="switchGrade(8)"
+                class="px-6 py-3 rounded-xl font-extrabold text-sm sm:text-base transition-all cursor-pointer bg-electric text-white shadow-glow-purple"
+              >
+                Grade 8
+              </button>
+            </div>
+
+            <div id="grade-status-badge" class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm font-bold flex items-center gap-2">
+              <i class="fa-solid fa-lock text-energy"></i>
+              <span>Locked — Free preview lesson available</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-8">
+          <div class="lg:col-span-7 space-y-3.5" id="units-container"></div>
+
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="relative w-full max-w-sm p-4">
+              <div class="absolute inset-0 bg-electric/25 blur-3xl rounded-full pointer-events-none"></div>
+              <svg viewBox="0 0 360 340" class="w-full h-auto relative z-10 drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(35, 225)">
+                  <polygon points="10,35 160,5 285,35 135,70" fill="#1E3A8A"/>
+                  <polygon points="10,35 135,70 135,95 10,60" fill="#172554"/>
+                  <polygon points="135,70 285,35 285,60 135,95" fill="#E2E8F0"/>
+                  <text x="58" y="64" fill="#93C5FD" font-size="14" font-weight="900" transform="rotate(14 58 64)">SCIENCE</text>
+                </g>
+                <g transform="translate(80, 35)">
+                  <rect x="25" y="195" width="95" height="18" rx="8" fill="#4C1D95"/>
+                  <path d="M85 195 C135 180, 135 90, 85 70" stroke="#7C3AED" stroke-width="18" stroke-linecap="round" fill="none"/>
+                  <rect x="30" y="145" width="68" height="9" rx="4" fill="#1E1B4B"/>
+                  <rect x="42" y="141" width="40" height="4" rx="2" fill="#57F2B6"/>
+                  <g transform="rotate(-22 65 75)">
+                    <rect x="52" y="20" width="24" height="85" rx="6" fill="#A78BFA"/>
+                    <rect x="56" y="4" width="16" height="18" rx="3" fill="#1E1B4B"/>
+                    <rect x="57" y="105" width="14" height="16" rx="3" fill="#FFE600"/>
+                  </g>
+                  <circle cx="116" cy="135" r="14" fill="#FFE600" stroke="#1E1B4B" stroke-width="4"/>
+                </g>
+                <g transform="translate(215, 135)" class="animate-float">
+                  <path d="M32 10 L48 10 L48 42 L74 96 C78 104, 72 112, 63 112 L17 112 C8 112, 2 104, 6 96 L32 42 Z" fill="rgba(255,255,255,0.14)" stroke="#A5F3FC" stroke-width="3"/>
+                  <path d="M16 76 L64 76 L72 95 C75 102, 70 109, 62 109 L18 109 C10 109, 5 102, 8 95 Z" fill="#57F2B6"/>
+                  <rect x="29" y="5" width="22" height="7" rx="3" fill="#FFE600"/>
+                </g>
+                <g transform="translate(268, 185)">
+                  <rect x="20" y="0" width="12" height="24" rx="3" fill="rgba(255,255,255,0.2)" stroke="#FDE68A" stroke-width="2.5"/>
+                  <circle cx="26" cy="44" r="24" fill="rgba(255,255,255,0.14)" stroke="#FDE68A" stroke-width="2.5"/>
+                  <path d="M4 46 A22 22 0 0 0 48 46 Z" fill="#FF5714"/>
+                </g>
+              </svg>
+
+              <div class="mt-2 text-center">
+                <button
+                  onclick="openEasyKashModal('checkout')"
+                  class="w-full py-3.5 px-6 rounded-2xl bg-obsidian-card hover:bg-electric border border-white/15 text-white font-extrabold text-sm transition-all cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <i class="fa-solid fa-unlock-keyhole text-energy"></i>
+                  <span>Unlock Full Curriculum via EasyKash</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. UNLOCK LESSONS IN TWO WAYS SPLIT CARD ==================== -->
+  <section id="unlock-methods" class="py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-mint text-obsidian rounded-[2.25rem] p-6 sm:p-10 lg:p-12 shadow-2xl overflow-hidden relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-6 z-10">
+            <div>
+              <div class="inline-flex items-center gap-2 bg-obsidian/10 px-3 py-1 rounded-full text-xs font-extrabold text-obsidian mb-2">
+                <i class="fa-solid fa-shield-halved text-royal"></i>
+                <span>Official EasyKash Payment Gateway • Visa, Meeza, Wallets & Fawry</span>
+              </div>
+              <h2 class="text-3xl sm:text-5xl font-black leading-tight text-obsidian">
+                Unlock Lessons<br/>
+                <span class="text-electric">in Two Ways</span>
+              </h2>
+              <p class="text-obsidian/80 font-bold text-sm sm:text-base mt-2">
+                Pay online via EasyKash or redeem a prepaid activation code generated in the Teacher Dashboard.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-white rounded-3xl p-6 shadow-lg flex flex-col justify-between border border-obsidian/5">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="font-black text-xl tracking-tight text-obsidian">EasyKash</span>
+                    <div class="w-10 h-10 rounded-full bg-energy flex items-center justify-center text-royal font-black text-lg shadow-sm">
+                      <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-600 leading-relaxed mb-6">
+                    Pay securely via Visa/Mastercard, Meeza, Vodafone Cash, e-Wallets, or Fawry through EasyKash.
+                  </p>
+                </div>
+                <div class="space-y-2">
+                  <button
+                    onclick="openEasyKashModal('checkout')"
+                    class="w-full py-3 rounded-xl bg-electric hover:bg-royal text-white font-extrabold text-sm transition-colors cursor-pointer shadow-md"
+                  >
+                    Pay via EasyKash
+                  </button>
+                  <button
+                    onclick="openEasyKashModal('settings')"
+                    class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                  >
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Payment Link Settings</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-3xl p-6 shadow-lg flex flex-col justify-between border border-obsidian/5">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="font-black text-xl text-obsidian">Activation Code</span>
+                    <div class="w-10 h-10 rounded-xl bg-mint/40 flex items-center justify-center text-obsidian text-lg">
+                      <i class="fa-solid fa-ticket"></i>
+                    </div>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-600 leading-relaxed mb-6">
+                    Already have a prepaid activation code from Mr. Regi Ragaiy? Enter it here to unlock instantly.
+                  </p>
+                </div>
+                <button
+                  onclick="openCodeModal()"
+                  class="w-full py-3 rounded-xl bg-electric hover:bg-royal text-white font-extrabold text-sm transition-colors cursor-pointer shadow-md"
+                >
+                  Activate Code
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex justify-center items-center relative">
+            <div class="relative w-64 sm:w-72">
+              <div class="absolute -right-6 top-16 w-48 h-28 bg-electric rounded-2xl p-4 text-white shadow-xl rotate-12 border-2 border-white/20 flex flex-col justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-energy text-royal flex items-center justify-center text-xs font-black">
+                    <i class="fa-solid fa-bolt"></i>
+                  </span>
+                  <span class="font-black text-sm">EasyKash</span>
+                </div>
+                <span class="bg-energy text-royal-dark text-xs font-black px-2.5 py-0.5 rounded-md w-fit">Pay</span>
+              </div>
+
+              <div class="relative z-10 bg-obsidian rounded-[2.5rem] p-3 shadow-2xl border-4 border-obsidian-border">
+                <div class="bg-slate-50 rounded-[2rem] p-5 text-center text-obsidian space-y-4">
+                  <div class="w-20 h-1.5 bg-slate-300 rounded-full mx-auto"></div>
+                  <div class="flex items-center justify-center gap-1.5 pt-1">
+                    <span class="w-6 h-6 rounded-full bg-energy text-royal flex items-center justify-center text-xs">
+                      <i class="fa-solid fa-bolt"></i>
+                    </span>
+                    <span class="font-black text-base">EasyKash</span>
+                  </div>
+                  <div>
+                    <p class="font-black text-sm">Pay Easily & Securely</p>
+                    <p class="text-[11px] font-bold text-slate-500">Cards • Meeza • Wallets • Fawry</p>
+                  </div>
+                  <button
+                    onclick="openEasyKashModal('checkout')"
+                    class="w-full py-2.5 rounded-xl bg-energy hover:bg-energy-hover text-royal-dark font-black text-xs shadow cursor-pointer"
+                  >
+                    Pay via EasyKash
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer id="contact" class="border-t border-white/10 pt-12 pb-8 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-xs text-white/60 pt-2 font-semibold">
+        All Rights Reserved © 2026 Mr. Regi Ragaiy • Preparatory Science Platform
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: EASYKASH CHECKOUT & SETTINGS ==================== -->
+  <div id="easykash-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white text-obsidian rounded-[2rem] max-w-xl w-full p-6 sm:p-8 shadow-2xl relative my-auto">
+      <button onclick="closeModal('easykash-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 pr-10">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-energy flex items-center justify-center text-royal text-xl font-black shadow">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-obsidian">EasyKash Checkout</h3>
+            <p class="text-xs font-bold text-slate-500">Visa/Mastercard • Meeza • Wallets • Fawry</p>
+          </div>
+        </div>
+
+        <div class="inline-flex bg-slate-100 p-1 rounded-xl text-xs font-extrabold">
+          <button id="ek-subtab-checkout" onclick="switchEasyKashSubtab('checkout')" class="px-3 py-1.5 rounded-lg bg-electric text-white cursor-pointer">Checkout</button>
+          <button id="ek-subtab-code" onclick="switchEasyKashSubtab('code')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-obsidian cursor-pointer">Code</button>
+          <button id="ek-subtab-settings" onclick="switchEasyKashSubtab('settings')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-obsidian cursor-pointer">Settings</button>
+        </div>
+      </div>
+
+      <div id="ek-view-checkout" class="space-y-4 pt-5">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">Select Curriculum Package</label>
+          <select id="ek-plan-select" onchange="updateEasyKashPrice()" class="w-full rounded-xl border-2 border-slate-200 focus:border-electric px-4 py-3 text-sm font-extrabold bg-slate-50 outline-none">
+            <option value="7" data-price="150">Grade 7 Full Term Science Curriculum (150 EGP)</option>
+            <option value="8" data-price="150">Grade 8 Full Term Science Curriculum (150 EGP)</option>
+            <option value="all" data-price="250">All-Access VIP Pass — Grade 7 + Grade 8 (250 EGP)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">Student Full Name</label>
+            <input id="ek-student-name" type="text" placeholder="e.g., Omar Ahmed Hassan" class="w-full rounded-xl border-2 border-slate-200 focus:border-electric px-3.5 py-2.5 text-sm font-bold outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">Mobile Number</label>
+            <input id="ek-student-phone" type="tel" placeholder="01012345678" class="w-full rounded-xl border-2 border-slate-200 focus:border-electric px-3.5 py-2.5 text-sm font-bold outline-none" />
+          </div>
+        </div>
+
+        <div class="bg-slate-100 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 border border-slate-200">
+          <div>
+            <span class="text-[11px] font-bold text-slate-500 block">Order Reference ID</span>
+            <span id="ek-order-ref-display" class="text-base sm:text-lg font-black font-mono text-obsidian">EK-RG-84291</span>
+          </div>
+          <div class="text-right">
+            <span class="text-[11px] font-bold text-slate-500 block">Total Amount</span>
+            <span id="ek-total-price" class="text-2xl font-black text-royal">150 EGP</span>
+          </div>
+        </div>
+
+        <button onclick="proceedToEasyKashPayment()" class="w-full py-4 px-5 rounded-2xl bg-energy hover:bg-energy-hover text-royal-dark font-black text-base shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2.5">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>Proceed to EasyKash Payment</span>
+        </button>
+
+        <div class="rounded-2xl border-2 border-dashed border-electric/40 bg-electric/5 p-4 space-y-3">
+          <p class="text-xs font-semibold text-slate-600">Enter your EasyKash receipt reference below to unlock immediately:</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="ek-receipt-ref-input" type="text" placeholder="Enter EasyKash Receipt # (e.g., 9284710)" class="flex-1 rounded-xl border-2 border-slate-200 focus:border-electric bg-white px-3.5 py-2.5 text-xs sm:text-sm font-extrabold outline-none" />
+            <button type="button" onclick="verifyEasyKashReceiptAndUnlock()" class="px-5 py-2.5 rounded-xl bg-mint hover:brightness-105 text-royal-dark font-black text-xs sm:text-sm shadow cursor-pointer">
+              Verify & Unlock Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ek-view-code" class="hidden space-y-4 pt-5">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">Enter Activation Code</label>
+          <input id="ek-inline-code-input" type="text" placeholder="e.g., REGI-G8-2026" class="w-full rounded-xl border-2 border-slate-200 focus:border-electric px-4 py-3 text-center text-base font-black tracking-widest uppercase outline-none" />
+        </div>
+        <button type="button" onclick="redeemInlineModalCode()" class="w-full py-3.5 rounded-2xl bg-electric hover:bg-royal text-white font-black text-sm shadow-lg cursor-pointer">
+          Activate & Unlock Now
+        </button>
+      </div>
+
+      <div id="ek-view-settings" class="hidden space-y-4 pt-5">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">EasyKash Payment Link URL</label>
+          <input id="cfg-easykash-url" type="url" class="w-full rounded-xl border-2 border-slate-200 focus:border-electric px-3.5 py-2.5 text-xs sm:text-sm font-mono font-bold outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">Teacher Support WhatsApp Number</label>
+          <input id="cfg-whatsapp-number" type="text" class="w-full rounded-xl border-2 border-slate-200 focus:border-electric px-3.5 py-2.5 text-sm font-mono font-bold outline-none" />
+        </div>
+        <button onclick="saveEasyKashSettings()" class="w-full py-3.5 rounded-2xl bg-electric hover:bg-royal text-white font-black text-sm shadow-lg cursor-pointer">
+          Save Payment Settings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ACTIVATION CODE MODAL ==================== -->
+  <div id="code-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-obsidian-card border border-white/15 text-white rounded-[2rem] max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('code-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center space-y-2 pb-5">
+        <div class="w-14 h-14 rounded-2xl bg-mint/20 text-mint flex items-center justify-center text-2xl mx-auto mb-2">
+          <i class="fa-solid fa-key"></i>
+        </div>
+        <h3 class="text-2xl font-black">Redeem Activation Code</h3>
+        <p class="text-xs sm:text-sm text-white/70 font-medium">Enter your activation code to unlock lessons immediately</p>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-white/80 mb-1.5">Student Full Name</label>
+          <input id="code-student-name" type="text" placeholder="Enter your full name..." class="w-full rounded-xl bg-obsidian border border-white/15 focus:border-energy px-4 py-3 text-sm font-bold text-white outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-white/80 mb-1.5">Activation Code</label>
+          <input id="activation-code-input" type="text" placeholder="REGI-G7-2026" class="w-full rounded-xl bg-obsidian border-2 border-electric focus:border-energy px-4 py-3.5 text-center text-lg font-black tracking-widest uppercase text-energy outline-none" />
+        </div>
+
+        <button onclick="redeemActivationCode()" class="w-full py-3.5 rounded-2xl bg-energy hover:bg-energy-hover text-royal-dark font-black text-base shadow-glow-yellow transition-all cursor-pointer">
+          Activate & Unlock Lessons
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: PROTECTED LESSON VIEWER MODAL ==================== -->
+  <div id="lesson-portal-modal" class="hidden fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-md overflow-y-auto">
+    <div class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-obsidian-card border border-white/10 rounded-2xl px-5 py-4 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-lg bg-mint/20 text-mint text-xs font-black">PROTECTED LESSON PORTAL</span>
+          <h3 id="portal-lesson-title" class="text-base sm:text-xl font-black text-white">Lesson 1: Cell Structure & Function</h3>
+        </div>
+        <button onclick="closeLessonPortal()" class="px-4 py-2 rounded-xl bg-coral hover:bg-coral/90 text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Back to Curriculum</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5 mb-6">
+        <button id="portal-tab-video" onclick="switchPortalTab('video')" class="px-5 py-3 rounded-xl font-extrabold text-sm flex items-center gap-2 bg-energy text-royal-dark shadow-glow-yellow cursor-pointer">
+          <i class="fa-solid fa-circle-play"></i>
+          <span>Protected Video Lesson</span>
+        </button>
+        <button id="portal-tab-pdf" onclick="switchPortalTab('pdf')" class="px-5 py-3 rounded-xl font-extrabold text-sm flex items-center gap-2 bg-obsidian-card text-white/80 hover:text-white border border-white/10 cursor-pointer">
+          <i class="fa-regular fa-file-pdf text-coral"></i>
+          <span>PDF Summary</span>
+        </button>
+        <button id="portal-tab-quiz" onclick="switchPortalTab('quiz')" class="px-5 py-3 rounded-xl font-extrabold text-sm flex items-center gap-2 bg-obsidian-card text-white/80 hover:text-white border border-white/10 cursor-pointer">
+          <i class="fa-solid fa-clipboard-question text-mint"></i>
+          <span>Interactive Quiz</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: VIDEO + QUALITY SELECTOR -->
+      <div id="portal-view-video" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 space-y-4">
+          <div oncontextmenu="return false;" class="relative aspect-video bg-gradient-to-br from-royal-dark via-[#081b9c] to-obsidian rounded-3xl border-2 border-white/15 overflow-hidden shadow-2xl select-none">
+            <video id="lesson-real-video" controlslist="nodownload" class="hidden w-full h-full object-contain bg-black"></video>
+            <canvas id="lesson-video-canvas" class="w-full h-full block"></canvas>
+
+            <div id="video-quality-overlay" class="hidden absolute inset-0 z-30 bg-obsidian/75 backdrop-blur-sm flex flex-col items-center justify-center gap-3 pointer-events-none">
+              <div class="w-12 h-12 rounded-full border-4 border-energy border-t-transparent animate-spin"></div>
+              <p id="video-quality-overlay-text" class="text-sm sm:text-base font-black text-energy tracking-wide">Switching quality...</p>
+            </div>
+
+            <div class="piracy-watermark absolute z-20 bg-black/45 border border-white/20 px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold text-white/80 backdrop-blur-[2px]">
+              <span id="watermark-student-info">Student • 01000000000</span>
+              <span class="block text-[10px] text-energy" id="watermark-timestamp">ID: #RG-8841 • DRM Protected</span>
+            </div>
+
+            <div class="absolute top-3 right-3 z-20 flex flex-wrap items-center justify-end gap-2">
+              <span id="video-data-status-badge" class="bg-black/55 border border-white/15 px-3 py-1 rounded-full text-[11px] font-extrabold text-energy flex items-center gap-1.5">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>720p HD • Recommended</span>
+              </span>
+            </div>
+
+            <div class="absolute bottom-0 inset-x-0 z-20 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-4 space-y-2.5">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+                <div class="flex items-center gap-3">
+                  <button onclick="toggleVideoPlay()" class="w-9 h-9 rounded-full bg-energy text-royal-dark flex items-center justify-center cursor-pointer">
+                    <i id="video-play-icon" class="fa-solid fa-pause"></i>
+                  </button>
+                  <span id="video-time-label">Mr. Regi Ragaiy • Protected Stream</span>
+                </div>
+
+                <div class="flex items-center gap-2 relative">
+                  <button onclick="cyclePlaybackSpeed()" id="video-speed-btn" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-extrabold cursor-pointer">1.0x</button>
+
+                  <div class="relative" id="quality-selector-wrapper">
+                    <button type="button" onclick="toggleQualityMenu(event)" id="video-quality-btn" class="px-3 py-1.5 rounded-lg bg-electric hover:bg-royal border border-white/20 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-md cursor-pointer">
+                      <i class="fa-solid fa-gear text-energy"></i>
+                      <span id="video-quality-btn-label">720p HD</span>
+                      <i class="fa-solid fa-chevron-up text-[10px] opacity-80"></i>
+                    </button>
+
+                    <div id="video-quality-menu" class="hidden absolute bottom-full right-0 mb-2.5 w-64 bg-obsidian-card/95 backdrop-blur-md border border-white/20 rounded-2xl p-2 shadow-2xl z-40 text-left">
+                      <div id="video-quality-options" class="py-1 space-y-1"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-obsidian-card border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="font-extrabold text-base text-energy">Mr. Regi Ragaiy's Study Tip:</h4>
+              <p id="portal-lesson-tip" class="text-xs sm:text-sm text-white/80 mt-1">
+                Review the PDF summary and complete the quiz to earn +50 XP.
+              </p>
+            </div>
+            <button onclick="switchPortalTab('quiz')" class="px-5 py-3 rounded-xl bg-mint text-royal-dark font-black text-xs sm:text-sm whitespace-nowrap cursor-pointer">
+              Take Quiz Now →
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-obsidian-card border border-white/10 rounded-3xl p-5 space-y-4">
+          <h4 class="font-black text-base border-b border-white/10 pb-3 flex items-center gap-2">
+            <i class="fa-solid fa-list-ol text-energy"></i>
+            <span>Lesson Timestamps</span>
+          </h4>
+          <div id="video-chapters-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PDF SUMMARY -->
+      <div id="portal-view-pdf" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-obsidian-card border border-white/10 rounded-2xl p-5">
+          <div>
+            <h4 class="text-lg font-black text-white">Lesson Summary & Notes</h4>
+            <p class="text-xs text-white/70">View uploaded PDF file or print the structured revision notes</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <a id="external-pdf-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-5 py-3.5 rounded-xl bg-mint text-royal-dark font-black text-sm items-center gap-2">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              <span>Open Uploaded PDF</span>
+            </a>
+            <button onclick="downloadPdfSummary()" class="px-6 py-3.5 rounded-xl bg-energy hover:bg-energy-hover text-royal-dark font-black text-sm flex items-center gap-2 shadow-glow-yellow cursor-pointer">
+              <i class="fa-solid fa-download"></i>
+              <span>Print / Save as PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="printable-summary-area" class="bg-white text-obsidian rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b-4 border-royal pb-4">
+            <div>
+              <span class="text-xs font-black bg-energy px-3 py-1 rounded-md text-royal-dark">EXCELLENCE IN PREP SCIENCE</span>
+              <h2 id="pdf-doc-title" class="text-2xl sm:text-3xl font-black text-royal mt-2">Summary</h2>
+            </div>
+            <div class="text-right">
+              <p class="font-black text-lg text-obsidian">Mr. Regi Ragaiy</p>
+              <p class="text-xs font-bold text-slate-500">Preparatory Science Instructor</p>
+            </div>
+          </div>
+          <div id="pdf-doc-content" class="space-y-5 text-sm sm:text-base leading-relaxed"></div>
+          <div class="border-t border-slate-200 pt-4 flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>Licensed Student Copy: <strong id="pdf-student-watermark">Student</strong></span>
+            <span>All Rights Reserved © Mr. Regi Ragaiy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: QUIZ -->
+      <div id="portal-view-quiz" class="hidden max-w-3xl mx-auto">
+        <div class="bg-obsidian-card border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div>
+              <span class="text-xs font-extrabold text-mint">INSTANT ASSESSMENT</span>
+              <h4 id="quiz-lesson-heading" class="text-xl font-black mt-1">Lesson Mastery Quiz</h4>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-xl bg-energy/20 text-energy font-black text-xs">+50 XP Reward</span>
+          </div>
+          <div id="quiz-questions-container" class="space-y-6"></div>
+          <div id="quiz-result-box" class="hidden rounded-2xl p-6 text-center space-y-3"></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button id="submit-quiz-btn" onclick="submitLessonQuiz()" class="px-8 py-3.5 rounded-2xl bg-energy hover:bg-energy-hover text-royal-dark font-black text-sm sm:text-base shadow-glow-yellow cursor-pointer">
+              Grade Answers & View Score
+            </button>
+            <button onclick="renderLessonQuiz()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm cursor-pointer">
+              Reset Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'regi_ragaiy_platform_easykash_v1';
+    const CMS_STORAGE_KEY = 'regi_ragaiy_cms_bridge_v1';
+    const DEFAULT_EASYKASH_URL = 'https://www.easykash.net/Ronel%20Rizqallah/pay';
+    const DEFAULT_WHATSAPP_NUMBER = '201000000000';
+
+    const VIDEO_QUALITY_PRESETS = [
+      { id: '1080p', badge: '1080p Full HD', title: '1080p Full HD', subtitle: 'Ultra Clear • ~450 MB', scaleFactor: 1.0, blurPx: 0 },
+      { id: '720p', badge: '720p HD', title: '720p HD', subtitle: 'Recommended • ~240 MB', scaleFactor: 0.85, blurPx: 0 },
+      { id: '480p', badge: '480p SD', title: '480p SD', subtitle: 'Data Saver • ~120 MB', scaleFactor: 0.62, blurPx: 0.45 },
+      { id: '360p', badge: '360p Low', title: '360p Low', subtitle: 'Slow Internet • ~65 MB', scaleFactor: 0.45, blurPx: 0.9 },
+    ];
+
+    const state = {
+      selectedGrade: 8,
+      unlockedGrades: { 7: false, 8: false },
+      student: { name: 'Prep Student', phone: '01000000000', xp: 150, loggedIn: false },
+      easyKashConfig: { paymentUrl: DEFAULT_EASYKASH_URL, whatsappNumber: DEFAULT_WHATSAPP_NUMBER },
+      preferredQuality: '720p',
+      currentOrderRef: '',
+      currentLesson: null,
+      videoPlaying: true,
+      videoSpeedIndex: 0,
+      quizAnswers: {},
+    };
+
+    const cmsBridge = {
+      customLessons: [],
+      customCodes: [],
+      teacherPhotoUrl: '',
+      cloudinary: {
+        cloudName: 'gf0rurul',
+        uploadPreset: 'test platform',
+        manifestUrl: 'https://res.cloudinary.com/gf0rurul/raw/upload/regi_platform_manifest.json',
+      },
+    };
+// ... existing code ... -->
